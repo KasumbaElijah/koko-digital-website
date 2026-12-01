@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import { Navbar } from '@/components/website/Navbar';
-import { Footer } from '@/components/website/Footer';
-import { Camera, Sparkles, CheckCircle2, ArrowRight, Film, Star, Users, MapPin, Phone } from 'lucide-react';
+import { FunnelHeader } from '@/components/website/FunnelHeader';
+import { FunnelFooter } from '@/components/website/FunnelFooter';
+import { Camera, CheckCircle2, ArrowRight, Film, MapPin, Phone, Sparkles } from 'lucide-react';
 import { assetPath } from '@/lib/utils';
 
 const CASTING_FORM_URL =
@@ -59,144 +59,136 @@ const CASTING_STEPS = [
 
 export default function ModelsPage() {
   return (
-    <div className="min-h-screen bg-[#151216] text-white selection:bg-red-600 selection:text-white flex flex-col">
-      <Navbar />
+    <div className="min-h-screen bg-white text-[#0A0A0C] flex flex-col font-sans antialiased selection:bg-[#E50914] selection:text-white">
+      <FunnelHeader mode="neutral" />
 
-      <main className="flex-1 pt-28 pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
-          {/* Hero Casting Spotlight Card */}
-          <div className="rounded-3xl bg-gradient-to-br from-[#2b1522] via-[#1f1622] to-[#17121a] border-2 border-red-600/70 p-8 sm:p-12 lg:p-16 shadow-2xl relative overflow-hidden">
-            <div className="absolute -top-10 right-10 w-80 h-80 bg-rose-600/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-10 w-72 h-72 bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
+      <main className="flex-1">
+        {/* Hero Casting Section */}
+        <section className="relative py-16 sm:py-20 px-6 border-b border-zinc-200/80 bg-white overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:24px_24px] opacity-60 pointer-events-none" />
 
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7 space-y-6">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#E60039] text-white text-xs font-black uppercase tracking-wider rounded-sm shadow-lg shadow-red-950/60">
-                    <Camera className="w-3.5 h-3.5" />
-                    <span>OFFICIAL CASTING CALL • OPEN NOW</span>
-                  </div>
-                  <span className="text-xs font-mono font-bold text-rose-300 bg-rose-950/70 px-3 py-1 rounded-full border border-rose-700/40">
-                    Kampala • Nairobi
-                  </span>
-                </div>
-
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-serif font-black text-white tracking-tight leading-[1.06]">
-                  BECOME THE FACE OF{' '}
-                  <span className="text-[#FF1E56] italic">EAST AFRICA’S</span> BOLDEST BRANDS.
-                </h1>
-
-                <p className="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
-                  Koko Digital Studio is expanding our official roster of models, actors, and on-camera personalities for high-production 9:16 TikToks, Instagram Reels, and commercial brand campaigns.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200 bg-[#251b28]/90 px-4 py-3.5 rounded-xl border border-rose-900/40">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF1E56] shrink-0" />
-                    <span>Paid Commercial Brand Shoots</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200 bg-[#251b28]/90 px-4 py-3.5 rounded-xl border border-rose-900/40">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF1E56] shrink-0" />
-                    <span>Expressive Energy &amp; Camera Presence</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200 bg-[#251b28]/90 px-4 py-3.5 rounded-xl border border-rose-900/40">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF1E56] shrink-0" />
-                    <span>No Prior Modeling Agency Required</span>
-                  </div>
-                  <div className="flex items-center gap-2.5 text-xs text-zinc-200 bg-[#251b28]/90 px-4 py-3.5 rounded-xl border border-rose-900/40">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF1E56] shrink-0" />
-                    <span>Portfolio &amp; Massive Social Exposure</span>
-                  </div>
-                </div>
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex items-center gap-3 flex-wrap">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#E50914] text-white text-xs font-bold uppercase tracking-wider rounded-full shadow-sm">
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>Official Casting Call · Open Now</span>
+                </span>
+                <span className="text-xs font-semibold text-zinc-700 bg-[#F8F8FA] px-3.5 py-1.5 rounded-full border border-zinc-200">
+                  Kampala · Nairobi
+                </span>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="p-8 rounded-3xl bg-[#1c141f]/95 border-2 border-rose-500/50 shadow-2xl space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase font-extrabold tracking-widest text-rose-400">
-                        KOKO TALENT ROSTER
-                      </p>
-                      <h2 className="text-2xl font-bold text-white font-serif mt-1">
-                        Apply as a Model
-                      </h2>
-                    </div>
-                    <img
-                      src={assetPath('/images/koko-avatar.png')}
-                      alt="Koko Digital Studio"
-                      className="w-12 h-12 rounded-full border border-white/15 shadow-md"
-                    />
-                  </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#0A0A0C] tracking-[-0.03em] leading-[1.06]">
+                We are looking for{' '}
+                <span className="font-serif italic font-black text-[#E50914]">models</span> &amp;
+                on-camera talent.
+              </h1>
 
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                    Click below to open our official Google Form and submit your profile, social links, and photos directly to our casting directors.
-                  </p>
+              <p className="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-2xl">
+                Koko Digital Studio is expanding our official roster of models, actors, and
+                on-camera personalities for paid 9:16 TikToks, Instagram Reels, and commercial brand
+                shoots across Kampala and Nairobi.
+              </p>
 
-                  <a
-                    href={CASTING_FORM_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-[#E60039] via-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white text-sm font-extrabold shadow-xl shadow-red-900/50 flex items-center justify-center gap-2.5 transition-all hover:scale-[1.02] active:scale-95 group"
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                {[
+                  'Paid Commercial Brand Shoots',
+                  'Expressive Energy & Camera Presence',
+                  'No Prior Modeling Agency Required',
+                  'Flexible Schedules (Kampala & Nairobi)',
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-2.5 text-sm font-semibold text-[#0A0A0C] bg-[#F8F8FA] px-4 py-3.5 rounded-2xl border border-zinc-200/90"
                   >
-                    <span>Open Official Model Casting Form</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </a>
-
-                  <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between text-[11px] text-zinc-400">
-                    <span className="flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-rose-400" />
-                      Kampala &amp; Nairobi
-                    </span>
-                    <a
-                      href="tel:+256790654575"
-                      className="flex items-center gap-1 text-zinc-300 hover:text-white font-mono"
-                    >
-                      <Phone className="w-3 h-3 text-rose-400" />
-                      +256 790 654575
-                    </a>
+                    <CheckCircle2 className="w-4 h-4 text-[#E50914] shrink-0" />
+                    <span>{item}</span>
                   </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="p-8 sm:p-9 rounded-3xl bg-[#0A0A0C] text-white border border-black shadow-2xl space-y-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-[11px] uppercase font-bold tracking-widest text-[#E50914]">
+                      KOKO TALENT ROSTER
+                    </p>
+                    <h2 className="text-2xl font-bold text-white mt-1">Apply as a Model</h2>
+                  </div>
+                  <img
+                    src={assetPath('/images/koko-avatar.png')}
+                    alt="Koko Digital Studio"
+                    className="w-12 h-12 rounded-full border border-white/15"
+                  />
+                </div>
+
+                <p className="text-sm text-zinc-300 leading-relaxed">
+                  Click below to open our official Google Form and submit your details, social
+                  handles, and photos so our creative directors can match you with upcoming shoots.
+                </p>
+
+                <a
+                  href={CASTING_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full min-h-[56px] px-6 rounded-full bg-[#E50914] hover:bg-[#ff121e] text-white text-base font-bold shadow-xl shadow-red-600/30 flex items-center justify-center gap-2 transition-all group"
+                >
+                  <span>Open Model Casting Form</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
+                  <span className="flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#E50914]" />
+                    Kampala &amp; Nairobi
+                  </span>
+                  <a
+                    href="tel:+256790654575"
+                    className="flex items-center gap-1 text-zinc-300 hover:text-white font-mono"
+                  >
+                    <Phone className="w-3 h-3 text-[#E50914]" />
+                    +256 790 654575
+                  </a>
                 </div>
               </div>
             </div>
           </div>
+        </section>
 
-          {/* Categories We Cast For */}
-          <div className="space-y-8">
-            <div className="text-center max-w-2xl mx-auto space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/80 border border-red-800/40 text-red-400 text-xs font-bold uppercase tracking-wider">
+        {/* Shoot Categories */}
+        <section className="py-20 px-6 bg-[#F8F8FA] border-b border-zinc-200/80">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-12">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914] mb-2">
                 <Film className="w-3.5 h-3.5" />
                 <span>Campaign Categories</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-serif font-black text-white">
-                WHAT KIND OF SHOOTS <span className="text-red-500 italic">WE CAST FOR</span>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A0A0C] tracking-tight">
+                What kind of shoots we cast for
               </h2>
-              <p className="text-xs sm:text-sm text-zinc-400">
-                We produce diverse vertical cinema every week. Here are the primary categories our casting team matches talent to:
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {SHOOT_CATEGORIES.map((cat, idx) => (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              {SHOOT_CATEGORIES.map((cat) => (
                 <div
-                  key={idx}
-                  className="p-6 rounded-3xl bg-[#221d25] border border-[#362d3a] hover:border-red-600/50 transition-all shadow-xl flex flex-col justify-between space-y-4"
+                  key={cat.title}
+                  className="p-7 rounded-3xl bg-white border border-zinc-200/90 flex flex-col justify-between space-y-5 shadow-2xs hover:shadow-lg transition-all"
                 >
                   <div className="space-y-3">
-                    <span className="inline-block px-2.5 py-1 rounded-full bg-red-950/80 border border-red-800/40 text-[10px] font-bold uppercase tracking-wider text-red-400">
+                    <span className="inline-block px-3 py-1 rounded-full bg-red-50 border border-[#E50914]/20 text-[11px] font-bold uppercase tracking-wider text-[#E50914]">
                       {cat.badge}
                     </span>
-                    <h3 className="text-lg font-bold text-white font-serif">
-                      {cat.title}
-                    </h3>
-                    <p className="text-xs text-zinc-400 leading-relaxed">
-                      {cat.description}
-                    </p>
+                    <h3 className="text-lg font-bold text-[#0A0A0C]">{cat.title}</h3>
+                    <p className="text-sm text-zinc-600 leading-relaxed m-0">{cat.description}</p>
                   </div>
                   <a
                     href={CASTING_FORM_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-bold text-rose-400 hover:text-rose-300 flex items-center gap-1 pt-2"
+                    className="text-xs font-bold text-[#E50914] hover:underline flex items-center gap-1 pt-2"
                   >
                     <span>Apply for this category</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -205,52 +197,41 @@ export default function ModelsPage() {
               ))}
             </div>
           </div>
+        </section>
 
-          {/* 3-Step Casting Process */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#1c1720] border border-[#362d3a] space-y-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-serif font-black text-white">
-                  HOW THE CASTING PROCESS WORKS
-                </h2>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                  Simple, transparent, and built for modern creators and models.
-                </p>
+        {/* 3-Step Casting Process */}
+        <section className="py-20 px-6 bg-white">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914] mb-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>How To Join</span>
               </div>
-              <a
-                href={CASTING_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold shadow-lg shadow-red-900/40 flex items-center justify-center gap-2 shrink-0 transition-all"
-              >
-                <span>Submit Your Application Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0A0A0C] tracking-tight">
+                How the casting process works
+              </h2>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {CASTING_STEPS.map((s) => (
                 <div
                   key={s.step}
-                  className="p-6 rounded-2xl bg-[#241e29] border border-[#382f40] space-y-2"
+                  className="p-7 rounded-3xl bg-[#F8F8FA] border border-zinc-200/90"
                 >
-                  <span className="text-2xl font-black font-serif text-red-500">
+                  <div className="w-12 h-12 rounded-2xl bg-[#0A0A0C] text-white flex items-center justify-center font-mono font-bold text-base mb-5 shadow-md">
                     {s.step}
-                  </span>
-                  <h3 className="text-base font-bold text-white font-serif">
-                    {s.title}
-                  </h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
+                  </div>
+                  <h3 className="text-xl font-bold text-[#0A0A0C] mb-2">{s.title}</h3>
+                  <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed m-0">
                     {s.description}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </section>
       </main>
 
-      <Footer />
+      <FunnelFooter />
     </div>
   );
 }
