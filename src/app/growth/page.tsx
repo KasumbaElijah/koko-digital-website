@@ -2,8 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { FunnelHeader } from '@/components/website/FunnelHeader';
 import { FunnelFooter } from '@/components/website/FunnelFooter';
-import { AnimatedStatCounter } from '@/components/website/AnimatedStatCounter';
-import { assetPath } from '@/lib/utils';
+import { ProofStrip } from '@/components/website/ProofStrip';
 import {
   Check,
   X,
@@ -21,20 +20,6 @@ export const metadata = {
   description:
     'For established businesses in Kampala and Nairobi doing UGX 30M+ a month. Claim your free video or get a free 90-day growth plan.',
 };
-
-const BRAND_LOGOS = [
-  { name: 'Glovo', logo: '/images/brands/glovo-clean.png', heightClass: 'h-8 sm:h-9' },
-  { name: 'JESA', logo: '/images/brands/jesa-clean.png', heightClass: 'h-11 sm:h-13' },
-  { name: 'Jumia', logo: '/images/brands/jumia-clean.png', heightClass: 'h-6 sm:h-7' },
-  { name: 'Olives Restaurant & Bar', logo: '/images/brands/olives-clean.png', heightClass: 'h-11 sm:h-12' },
-  { name: 'Bulungi Town', logo: '/images/brands/bulungi-clean.png', heightClass: 'h-12 sm:h-14' },
-];
-
-const PROOF_STATS = [
-  { target: 25, suffix: '+', label: 'Active & partner client brands' },
-  { target: 500, suffix: '+', label: 'Short-form videos produced' },
-  { target: 15, suffix: 'M+', label: 'Organic views delivered across clients' },
-];
 
 const CLIENT_RESULTS = [
   {
@@ -240,45 +225,7 @@ export default function GrowthPage() {
         </section>
 
         {/* 03 PROOF STRIP */}
-        <section className="py-16 px-6 bg-[#F8F8FA] border-b border-zinc-200/80">
-          <div className="max-w-6xl mx-auto">
-            <p className="text-center text-xs font-bold tracking-[0.16em] uppercase text-zinc-400 mb-6">
-              Trusted by leading brands across East Africa including
-            </p>
-
-            {/* Unified Editorial Transparent Logo Strip */}
-            <div className="rounded-3xl bg-white border border-zinc-200/90 px-6 sm:px-10 py-8 mb-10 shadow-2xs">
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-8 sm:gap-6 items-center justify-items-center">
-                {BRAND_LOGOS.map((brand) => (
-                  <div
-                    key={brand.name}
-                    title={brand.name}
-                    className="group flex items-center justify-center w-full h-16 px-2"
-                  >
-                    <img
-                      src={assetPath(brand.logo)}
-                      alt={brand.name}
-                      className={`${brand.heightClass} w-auto max-w-[140px] object-contain opacity-80 grayscale hover:grayscale-0 hover:opacity-100 hover:scale-105 transition-all duration-300`}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {PROOF_STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="relative rounded-2xl bg-white border border-zinc-200/90 p-7 text-center shadow-2xs overflow-hidden"
-                >
-                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0A0A0C] via-[#E50914] to-[#0A0A0C]" />
-                  <AnimatedStatCounter target={stat.target} suffix={stat.suffix} />
-                  <div className="text-sm font-medium text-zinc-500">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProofStrip firstStatLabel="Active & partner client brands" />
 
         {/* 04 NAMED RESULTS */}
         <section className="py-20 px-6 border-b border-zinc-200/80 bg-white">
