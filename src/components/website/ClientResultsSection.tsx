@@ -1,7 +1,14 @@
 'use client';
 
-import React from 'react';
-import { TrendingUp, Film, ArrowUpRight, Play } from 'lucide-react';
+import React, { useRef, useState, useEffect } from 'react';
+import {
+  TrendingUp,
+  Film,
+  ArrowUpRight,
+  Play,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 
 export interface ClientResultCard {
   name: string;
@@ -19,24 +26,108 @@ interface ClientResultsSectionProps {
 }
 
 export function ClientResultsSection({ results }: ClientResultsSectionProps) {
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const updateScrollState = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const { scrollLeft, scrollWidth, clientWidth } = el;
+    setCanScrollLeft(scrollLeft > 10);
+    setCanScrollRight(scrollLeft + clientWidth < scrollWidth - 10);
+
+    // Estimate active card index based on first card width + gap
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    if (firstCard) {
+      const cardStep = firstCard.offsetWidth + 24;
+      const idx = Math.round(scrollLeft / cardStep);
+      setActiveIndex(Math.max(0, Math.min(results.length - 1, idx)));
+    }
+  };
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener('resize', updateScrollState);
+    return () => window.removeEventListener('resize', updateScrollState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [results.length]);
+
+  const scrollByDirection = (direction: 'left' | 'right') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.offsetWidth + 24 : 380;
+    el.scrollBy({
+      left: direction === 'right' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToIndex = (index: number) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const child = el.children[index] as HTMLElement | undefined;
+    if (child) {
+      el.scrollTo({
+        left: child.offsetLeft - el.offsetLeft,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   return (
-    <section className="py-20 px-6 border-b border-zinc-200/80 bg-white">
+    <section className="py-20 px-6 border-b border-zinc-200/80 bg-white overflow-hidden">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914] mb-2">
-            <TrendingUp className="w-3.5 h-3.5" />
-            <span>Proven Client Outcomes</span>
+        {/* Header Row with Slider Arrows */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914] mb-2">
+              <TrendingUp className="w-3.5 h-3.5" />
+              <span>Proven Client Outcomes</span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0C]">
+              Results from our clients
+            </h2>
+            <p className="text-sm text-zinc-500 mt-2 max-w-xl">
+              Real 9:16 vertical campaigns and client accounts managed and scaled by Koko Digital
+              Studio. Slide left to right to explore.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0C]">
-            Results from our clients
-          </h2>
-          <p className="text-sm text-zinc-500 mt-2">
-            Real 9:16 vertical campaigns and client accounts managed and scaled by Koko Digital
-            Studio.
-          </p>
+
+          {/* Desktop & Mobile Left / Right Controls */}
+          <div className="flex items-center gap-3 self-start sm:self-end shrink-0">
+            <span className="text-xs font-mono font-bold text-zinc-400 mr-1">
+              0{activeIndex + 1} / 0{results.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => scrollByDirection('left')}
+              disabled={!canScrollLeft}
+              aria-label="Previous client card"
+              className="w-11 h-11 rounded-full border border-zinc-200 bg-white hover:bg-[#0A0A0C] hover:text-white hover:border-[#0A0A0C] text-[#0A0A0C] flex items-center justify-center transition-all shadow-2xs disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-[#0A0A0C] disabled:hover:border-zinc-200 cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByDirection('right')}
+              disabled={!canScrollRight}
+              aria-label="Next client card"
+              className="w-11 h-11 rounded-full border border-[#0A0A0C] bg-[#0A0A0C] hover:bg-[#E50914] hover:border-[#E50914] text-white flex items-center justify-center transition-all shadow-md disabled:opacity-35 disabled:hover:bg-[#0A0A0C] disabled:hover:border-[#0A0A0C] cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+        {/* Horizontal Left-to-Right Slider Track */}
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollState}
+          className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
           {results.map((client) => {
             const hasVideo = Boolean(client.tiktokVideoId);
             const hasCreator = Boolean(!client.tiktokVideoId && client.tiktokCreatorHandle);
@@ -44,7 +135,7 @@ export function ClientResultsSection({ results }: ClientResultsSectionProps) {
             return (
               <div
                 key={client.name}
-                className="group rounded-3xl border border-zinc-200/90 bg-white overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-zinc-300 transition-all duration-300"
+                className="w-[86vw] sm:w-[356px] shrink-0 snap-start group rounded-3xl border border-zinc-200/90 bg-white overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-zinc-300 transition-all duration-300"
               >
                 {/* Top Video / Profile Preview Area */}
                 {hasVideo ? (
@@ -154,6 +245,24 @@ export function ClientResultsSection({ results }: ClientResultsSectionProps) {
               </div>
             );
           })}
+        </div>
+
+        {/* Bottom Client Jump Pills / Progress Dots */}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          {results.map((client, idx) => (
+            <button
+              key={client.name}
+              type="button"
+              onClick={() => scrollToIndex(idx)}
+              className={`px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                activeIndex === idx
+                  ? 'bg-[#0A0A0C] text-white shadow-xs'
+                  : 'bg-[#F8F8FA] text-zinc-500 hover:text-[#0A0A0C] border border-zinc-200/80'
+              }`}
+            >
+              {client.name.split(' ')[0]}
+            </button>
+          ))}
         </div>
       </div>
     </section>
