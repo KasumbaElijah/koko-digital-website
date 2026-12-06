@@ -3,14 +3,13 @@ import Link from 'next/link';
 import { FunnelHeader } from '@/components/website/FunnelHeader';
 import { FunnelFooter } from '@/components/website/FunnelFooter';
 import { ProofStrip } from '@/components/website/ProofStrip';
+import { ClientResultsSection, ClientResultCard } from '@/components/website/ClientResultsSection';
 import {
   Check,
   X,
   ArrowRight,
   Sparkles,
-  TrendingUp,
   Calendar,
-  Film,
   ShieldCheck,
   HelpCircle,
 } from 'lucide-react';
@@ -21,13 +20,16 @@ export const metadata = {
     'Opening or launching a business in Kampala or Nairobi in the next 90 days? Claim your free launch video or get our free 90-day launch plan.',
 };
 
-const CLIENT_RESULTS = [
+const CLIENT_RESULTS: ClientResultCard[] = [
   {
     name: 'Névo Café',
     metric: '29.7K+ Views on TikTok',
     summary:
       'Case study video reached 29.7K views on TikTok, turning golden-hour coffee pours into packed weekend tables.',
     tag: 'Hospitality · Kampala',
+    tiktokVideoId: '7668327482399083796',
+    tiktokUrl: 'https://www.tiktok.com/@nevocoffee.co/video/7668327482399083796',
+    tiktokHandle: '@nevocoffee.co',
   },
   {
     name: 'Oriki Spa (Uganda & Nairobi)',
@@ -215,56 +217,7 @@ export default function LaunchHomePage() {
         <ProofStrip firstStatLabel="Launches & new brands supported" />
 
         {/* 04 NAMED RESULTS */}
-        <section className="py-20 px-6 border-b border-zinc-200/80 bg-white">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50914] mb-2">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>Proven Client Outcomes</span>
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0A0A0C]">
-                Results from our clients
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {CLIENT_RESULTS.map((client) => (
-                <div
-                  key={client.name}
-                  className="group rounded-3xl border border-zinc-200/90 bg-white overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-xl hover:border-zinc-300 transition-all duration-300 hover:-translate-y-1"
-                >
-                  {/* Dark Cinema Card Header */}
-                  <div className="aspect-16/10 bg-gradient-to-br from-[#16171D] via-[#0A0A0C] to-[#240b0e] p-6 flex flex-col justify-between relative overflow-hidden">
-                    <div className="flex items-center justify-between relative z-10">
-                      <span className="px-3 py-1 rounded-full bg-white/10 backdrop-blur-xs text-[11px] font-semibold text-zinc-200 border border-white/10">
-                        {client.tag}
-                      </span>
-                      <span className="w-8 h-8 rounded-full bg-[#E50914] text-white flex items-center justify-center shadow-md">
-                        <Film className="w-4 h-4" />
-                      </span>
-                    </div>
-
-                    <div className="relative z-10">
-                      <div className="inline-block px-2.5 py-0.5 rounded-md bg-[#E50914]/20 border border-[#E50914]/40 text-[#ff4d57] text-[11px] font-bold uppercase tracking-wider mb-1">
-                        {client.metric}
-                      </div>
-                      <h3 className="text-2xl font-bold text-white tracking-tight">
-                        {client.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="p-6 flex-1 flex flex-col justify-between bg-white">
-                    <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed m-0">
-                      {client.summary}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ClientResultsSection results={CLIENT_RESULTS} />
 
         {/* 05 WHAT YOU GET (3 PHASES) */}
         <section className="py-20 px-6 bg-[#F8F8FA] border-b border-zinc-200/80">
