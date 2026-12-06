@@ -32,6 +32,33 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokHandle: '@nevocoffee.co',
   },
   {
+    name: 'Total Tools Prostore Uganda',
+    metric: 'B2B & Showroom Leads',
+    summary:
+      'High-conversion tool demonstrations driving direct contractor inquiries and showroom visits across Uganda.',
+    tag: 'Hardware & Retail · Uganda',
+    tiktokCreatorHandle: 'total.tools.prost',
+    tiktokUrl: 'https://www.tiktok.com/@total.tools.prost',
+  },
+  {
+    name: 'JESA Farm Dairy',
+    metric: 'Consumer Brand & FMCG Scale',
+    summary:
+      'Consistent, relatable 9:16 video storytelling keeping one of Uganda’s leading dairy brands engaging daily feeds.',
+    tag: 'FMCG & Dairy · Uganda',
+    tiktokCreatorHandle: 'jesafarmdairy',
+    tiktokUrl: 'https://www.tiktok.com/@jesafarmdairy',
+  },
+  {
+    name: 'Molecule Restaurant & Lounge',
+    metric: 'Dining & Nightlife Growth',
+    summary:
+      'High-retention culinary and lifestyle verticals crafted to keep tables booked and weekend nights packed.',
+    tag: 'Restaurant & Lounge · Kampala',
+    tiktokCreatorHandle: 'moleculeug',
+    tiktokUrl: 'https://www.tiktok.com/@moleculeug',
+  },
+  {
     name: 'Bulungi Town',
     metric: 'Café · Arcade · Soft Play',
     summary:
@@ -42,11 +69,11 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokHandle: '@bulungi.town',
   },
   {
-    name: 'Signature Homes',
-    metric: '1.2M+ Organic Views',
+    name: 'Oriki Spa (Uganda & Nairobi)',
+    metric: 'Cross-Border Wellness Growth',
     summary:
-      '1.2M+ cumulative reel impressions and 640+ direct WhatsApp purchase inquiries generated from interactive stories & reels.',
-    tag: 'Luxury Retail · Kampala',
+      'Consistent social storytelling highlighting luxury spa treatments and bookings across both Kampala and Nairobi.',
+    tag: 'Wellness & Spa · Kampala & Nairobi',
   },
 ];
 

@@ -42,6 +42,33 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokHandle: '@bulungi.town',
   },
   {
+    name: 'Molecule Restaurant & Lounge',
+    metric: 'Dining & Nightlife Storytelling',
+    summary:
+      'Dynamic food, mixology, and evening atmosphere reels built to turn Kampala social feeds into table reservations.',
+    tag: 'Restaurant & Lounge · Kampala',
+    tiktokCreatorHandle: 'moleculeug',
+    tiktokUrl: 'https://www.tiktok.com/@moleculeug',
+  },
+  {
+    name: 'JESA Farm Dairy',
+    metric: 'Consumer Brand & FMCG Scale',
+    summary:
+      'Everyday nutrition storytelling and relatable Ugandan family content keeping an iconic dairy brand top-of-mind.',
+    tag: 'FMCG & Dairy · Uganda',
+    tiktokCreatorHandle: 'jesafarmdairy',
+    tiktokUrl: 'https://www.tiktok.com/@jesafarmdairy',
+  },
+  {
+    name: 'Total Tools Prostore Uganda',
+    metric: 'Product Demo & Lead Engine',
+    summary:
+      'High-conversion power tool demonstrations driving direct contractor inquiries and showroom visits across Uganda.',
+    tag: 'Hardware & Retail · Uganda',
+    tiktokCreatorHandle: 'total.tools.prost',
+    tiktokUrl: 'https://www.tiktok.com/@total.tools.prost',
+  },
+  {
     name: 'Oriki Spa (Uganda & Nairobi)',
     metric: 'Cross-Border Luxury Launch',
     summary:

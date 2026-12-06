@@ -41,6 +41,7 @@ export const CLIENT_ROSTER = [
   'Nevo',
   'Jesa',
   'Glovo',
+  'Total Tools Uganda',
 ];
 
 interface ProofStripProps {
