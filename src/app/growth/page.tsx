@@ -32,11 +32,14 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokHandle: '@nevocoffee.co',
   },
   {
-    name: 'Total Tools Uganda',
-    metric: 'B2B & Showroom Leads',
+    name: 'Bulungi Town',
+    metric: 'Café · Arcade · Soft Play',
     summary:
-      'High-conversion product demonstrations driving direct contractor inquiries and showroom visits across Uganda.',
-    tag: 'Retail & Industrial · Uganda',
+      'Vertical storytelling bringing Bulungi Town’s family entertainment, café, and arcade experience directly to Kampala audiences.',
+    tag: 'Hospitality & Play · Kampala',
+    tiktokVideoId: '7695096608806964487',
+    tiktokUrl: 'https://www.tiktok.com/@bulungi.town/video/7695096608806964487',
+    tiktokHandle: '@bulungi.town',
   },
   {
     name: 'Signature Homes',

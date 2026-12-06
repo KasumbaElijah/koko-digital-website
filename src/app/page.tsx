@@ -32,18 +32,21 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokHandle: '@nevocoffee.co',
   },
   {
+    name: 'Bulungi Town',
+    metric: 'Café · Arcade · Soft Play',
+    summary:
+      'High-energy launch reels spotlighting Kampala’s café, arcade, and family soft-play destination to drive weekend foot traffic.',
+    tag: 'Hospitality & Play · Kampala',
+    tiktokVideoId: '7695096608806964487',
+    tiktokUrl: 'https://www.tiktok.com/@bulungi.town/video/7695096608806964487',
+    tiktokHandle: '@bulungi.town',
+  },
+  {
     name: 'Oriki Spa (Uganda & Nairobi)',
     metric: 'Cross-Border Luxury Launch',
     summary:
       'Vertical storytelling crafted to showcase serene wellness spaces, signature treatments, and regional brand prestige.',
     tag: 'Wellness & Spa · Kampala & Nairobi',
-  },
-  {
-    name: 'La Pinsa Romana & Pizza Connection',
-    metric: 'Dining Launch Momentum',
-    summary:
-      'Sensory 9:16 culinary reels engineered to build opening-week buzz and drive dine-in visits in Muyenga and Kisementi.',
-    tag: 'Dining · Muyenga & Kisementi',
   },
 ];
 
