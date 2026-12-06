@@ -68,13 +68,6 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokCreatorHandle: 'total.tools.prost',
     tiktokUrl: 'https://www.tiktok.com/@total.tools.prost',
   },
-  {
-    name: 'Oriki Spa (Uganda & Nairobi)',
-    metric: 'Cross-Border Luxury Launch',
-    summary:
-      'Vertical storytelling crafted to showcase serene wellness spaces, signature treatments, and regional brand prestige.',
-    tag: 'Wellness & Spa · Kampala & Nairobi',
-  },
 ];
 
 const LAUNCH_PHASES = [

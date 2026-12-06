@@ -68,13 +68,6 @@ const CLIENT_RESULTS: ClientResultCard[] = [
     tiktokUrl: 'https://www.tiktok.com/@bulungi.town/video/7695096608806964487',
     tiktokHandle: '@bulungi.town',
   },
-  {
-    name: 'Oriki Spa (Uganda & Nairobi)',
-    metric: 'Cross-Border Wellness Growth',
-    summary:
-      'Consistent social storytelling highlighting luxury spa treatments and bookings across both Kampala and Nairobi.',
-    tag: 'Wellness & Spa · Kampala & Nairobi',
-  },
 ];
 
 const FREE_VIDEO_PARTS = [
