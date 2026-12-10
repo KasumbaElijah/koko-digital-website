@@ -53,8 +53,8 @@ export function ProofStrip({
 }: ProofStripProps) {
   const stats = [
     { target: 25, suffix: '+', label: firstStatLabel },
-    { target: 500, suffix: '+', label: 'Short-form videos produced' },
-    { target: 15, suffix: 'M+', label: 'Organic views delivered across clients' },
+    { target: 2500, suffix: '+', label: 'Short-form videos produced' },
+    { target: 25, suffix: 'M+', label: 'Organic views delivered across clients' },
   ];
 
   return (
